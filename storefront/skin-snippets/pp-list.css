@@ -1,0 +1,60 @@
+/* PEPETTON 상품 목록 카드 (세로 카드 + 착용컷 호버 + 색상 점)
+   - 상품 목록 템플릿과 짝. 동작은 pp-list.js
+   - 스킨 기본 스타일의 .grid/.product 규칙을 #grid .pp-card 로 덮는다(기본 스타일 파일은 건드리지 않음) */
+
+#grid.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+@media (max-width:1100px){#grid.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media (max-width:650px){#grid.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+#grid .product.pp-card{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:center;
+  background:var(--card,#fff);aspect-ratio:2/3;overflow:hidden;min-width:0;width:100%;
+  padding:clamp(16px,2vw,30px) clamp(12px,1.4vw,22px) clamp(14px,1.6vw,24px);box-sizing:border-box;
+  transition:box-shadow .3s var(--ease,ease)}
+#grid .product.pp-card[hidden]{display:none}
+
+#grid .pp-card .pp-card-link{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;color:inherit;text-decoration:none}
+
+/* 위: 이름 / 라인 / 가격 */
+#grid .pp-card .pp-card-head{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;z-index:2}
+#grid .pp-card .product-name{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#grid .pp-card .pp-card-title{display:block;font-size:15px;line-height:1.35;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ink,#151515);
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+#grid .pp-card .pp-card-sub{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#5E5850)}
+#grid .pp-card .pp-card-series:empty{display:none}
+#grid .pp-card .product-price{display:block;font-size:13px;font-weight:600;color:var(--ink,#151515);margin-top:2px}
+#grid .pp-card .product-price s{color:var(--muted,#5E5850);font-weight:400;margin-right:6px}
+#grid .pp-card .product-price [hidden],#grid .pp-card .product-price .displaynone{display:none}
+#grid .pp-card .product-en{display:none}
+
+/* 가운데: 누끼 사진 */
+#grid .pp-card .product-pic{position:static;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;
+  margin:clamp(8px,1vw,16px) 0;background:transparent;aspect-ratio:auto;overflow:visible}
+#grid .pp-card .product-pic img.front{position:static;display:block;width:100%;height:100%;max-height:100%;object-fit:contain;opacity:1;transform:none;transition:opacity .35s var(--ease,ease)}
+
+/* 호버 착용컷: 카드 전체를 덮는다 */
+#grid .pp-card .product-pic img.back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:3;pointer-events:none;
+  transition:opacity .4s var(--ease,ease);transform:none}
+@media (hover:hover) and (pointer:fine){
+  #grid .pp-card.has-hover:hover img.back,#grid .pp-card.has-hover .pp-card-link:focus-visible img.back{opacity:1}
+}
+
+/* 아래: 색상 점 + 소재 한 줄 */
+#grid .pp-card .pp-card-foot{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;z-index:2;min-height:38px}
+#grid .pp-card .pp-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 7px;max-width:100%}
+#grid .pp-card .pp-dots:empty{display:none}
+#grid .pp-card .pp-dot{width:12px;height:12px;border-radius:50%;display:block;box-sizing:border-box;border:1px solid rgba(0,0,0,.12);
+  position:relative;flex:0 0 auto;transition:transform .2s}
+#grid .pp-card .pp-dot:hover{transform:scale(1.25)}
+#grid .pp-card .pp-dot.is-current{outline:1.5px solid var(--ink,#151515);outline-offset:2px}
+
+#grid .pp-card .product-icons{position:absolute;top:10px;left:10px;z-index:4;font-size:0}
+#grid .pp-card .product-icons img{max-height:16px}
+
+@media (max-width:650px){
+  #grid .product.pp-card{aspect-ratio:3/5;padding:14px 8px 12px}
+  #grid .pp-card .pp-card-title{font-size:12.5px;letter-spacing:.02em}
+  #grid .pp-card .pp-card-sub{font-size:10px}
+  #grid .pp-card .product-price{font-size:12px}
+  #grid .pp-card .pp-dot{width:10px;height:10px}
+  #grid .pp-card .pp-dots{gap:5px}
+}
